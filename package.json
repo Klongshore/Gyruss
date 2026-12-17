@@ -1,0 +1,10 @@
+{
+  "name": "glimmerdeep",
+  "version": "1.0.0",
+  "description": "Glimmerdeep: an original ring shooter that runs in the browser.",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

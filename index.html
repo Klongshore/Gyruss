@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glimmerdeep</title>
+<meta name="claude:search" content="Glimmerdeep is an original arcade ring shooter that runs in the browser. You steer Glim, a little lantern fish, around the rim of a deep-sea pit and fire light pulses inward at jellies, anglers, shellbacks and puffers that spiral up out of the Rift. Deep blue water, glowing creatures and drifting marine snow; keyboard, mouse or touch controls, with a pearl for twin beams and Glow Tide bonus stages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div><small>Score</small><b id="score">0</b></div>
+    <div><small>Best</small><b id="best">0</b></div>
+    <div class="right"><small>Stage</small><b id="stage"></b></div>
+  </header>
+
+  <canvas id="sea" tabindex="0" aria-label="Glimmerdeep playfield"></canvas>
+
+  <footer id="bar">
+    <div id="lives" aria-label="3 ships"></div>
+    <span id="twin" hidden>Twin beams</span>
+    <div class="buttons">
+      <button id="pause" type="button">Pause</button>
+      <button id="mute" type="button" aria-pressed="false">Sound on</button>
+    </div>
+  </footer>
+
+  <div id="banner" hidden><b id="banner-main"></b><span id="banner-sub"></span></div>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <h1>Glimmerdeep</h1>
+      <p class="lede">Glim the lantern fish guards the rim of the Rift. Swim round the edge and fire light at everything that spirals up from the deep.</p>
+      <button id="start" type="button" class="primary">Dive in</button>
+      <ul class="how">
+        <li><b>Swim</b> Arrow keys or WASD point Glim to a side of the ring. Or move the mouse, or drag a finger.</li>
+        <li><b>Fire</b> Space, Z or X, or hold the mouse button. Touch fires while your finger is down.</li>
+        <li><b>Pearl</b> Hit the glowing clam near the centre twice for twin beams.</li>
+        <li><b>Glow Tide</b> Every fourth stage: catch all 32 shrimp for 6,000.</li>
+        <li><b>Keys</b> P pauses, M mutes, Enter starts.</li>
+      </ul>
+      <h2>Top five</h2>
+      <ol id="title-scores" class="scores"></ol>
+    </div>
+  </section>
+
+  <section id="paused" class="overlay" hidden>
+    <div class="card small">
+      <h2>Paused</h2>
+      <p>Press P or tap Resume when you're ready.</p>
+      <button id="resume" type="button" class="primary">Resume</button>
+    </div>
+  </section>
+
+  <section id="gameover" class="overlay" hidden>
+    <div class="card">
+      <h2>The Rift wins this time</h2>
+      <p class="final"><b id="final-score">0</b><span id="final-note"></span></p>
+      <ol id="over-scores" class="scores"></ol>
+      <button id="again" type="button" class="primary">Dive again</button>
+    </div>
+  </section>
+</main>
+<script src="src/geometry.js"></script>
+<script src="src/rules.js"></script>
+<script src="src/waves.js"></script>
+<script src="src/game.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
